@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
+    <data-source source="LOCAL" name="MYSQL80" uuid="f799a9f9-4207-4a6c-a70a-4577c7736e16">
+      <driver-ref>mysql.8</driver-ref>
+      <synchronize>true</synchronize>
+      <configured-by-url>true</configured-by-url>
+      <jdbc-driver>com.mysql.cj.jdbc.Driver</jdbc-driver>
+      <jdbc-url>navicat://database.mysql@local/833E5C522f090a14/gym_management?Database.Name=gym_management&amp;Conn.Host=localhost&amp;Conn.Name=MYSQL80&amp;Conn.Port=3306&amp;Conn.UseHTTP=false&amp;Conn.UseSSH=false&amp;Conn.UseSSL=false&amp;Conn.UseSocketFile=false&amp;Conn.Username=root</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
+    <data-source source="LOCAL" name="@localhost" uuid="39fced4b-3f8f-4b56-a9d4-a93fbfa4d7ff">
+      <driver-ref>mysql.8</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>com.mysql.cj.jdbc.Driver</jdbc-driver>
+      <jdbc-url>jdbc:mysql://localhost:3306</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
+  </component>
+</project>

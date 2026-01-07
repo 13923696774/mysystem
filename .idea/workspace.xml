@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="261d79c7-d348-4d39-a10a-1333a015ca73" name="更改" comment="">
+      <change afterPath="$PROJECT_DIR$/gym-frontend/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-frontend/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-frontend/babel.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-frontend/jsconfig.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-frontend/package-lock.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-frontend/package.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-frontend/public/favicon.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-frontend/public/index.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-frontend/src/App.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-frontend/src/assets/logo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-frontend/src/components/HelloWorld.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-frontend/src/main.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-frontend/vue.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/.gitattributes" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/mvnw" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/mvnw.cmd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/GymApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/common/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/common/Result.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/config/JwtConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/config/WebConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/controller/AuthController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/dto/LoginDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/dto/RegisterDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/dto/UserInfoDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/entity/User.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/mapper/UserMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/security/JwtAuthenticationFilter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/security/JwtUtil.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/security/SecurityConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/service/AuthService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/service/UserDetailsServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/service/impl/AuthServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gym-management/src/test/java/com/gym/gymmanagement/GymManagementApplicationTests.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/gym-management" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="localRepository" value="C:\maven3.9\apache-maven-3.9.11-bin\apache-maven-3.9.11\repository" />
+        <option name="mavenHome" value="$PROJECT_DIR$/../maven3.9/apache-maven-3.9.11-bin/apache-maven-3.9.11" />
+        <option name="useMavenConfig" value="true" />
+        <option name="userSettingsFile" value="C:\maven3.9\apache-maven-3.9.11-bin\apache-maven-3.9.11\conf\settings.xml" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProjectId" id="37nh376Tym28GiO9I5m18721SXs" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/zlm&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;项目&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mysql&quot;
+    ]
+  }
+}</component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="应用程序级" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="261d79c7-d348-4d39-a10a-1333a015ca73" name="更改" comment="" />
+      <created>1767544540506</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1767544540506</updated>
+      <workItem from="1767544541608" duration="259000" />
+      <workItem from="1767589713803" duration="88000" />
+      <workItem from="1767589811077" duration="14000" />
+      <workItem from="1767589847920" duration="852000" />
+      <workItem from="1767591271365" duration="10838000" />
+      <workItem from="1767615288750" duration="1196000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>

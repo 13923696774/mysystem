@@ -1,0 +1,47 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: gym-management
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/gym_management?useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      auto-commit: true
+      idle-timeout: 30000
+      pool-name: HikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+  sql:
+    init:
+      mode: never
+      schema-locations: classpath:sql/schema.sql
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com.gym.mapper: debug
+
+knife4j:
+  enable: true
+  openapi3:
+    title: 健身会员管理系统API
+    description: 健身会员管理系统接口文档
+    version: 1.0.0
+    contact:
+      name: 技术支持
+      url: http://localhost:8080
+      email: support@example.com
+
+jwt:
+  secret-key: gym-management-system-jwt-secret-key-2026-very-secure-key-for-authentication
+  expire-days: 7
