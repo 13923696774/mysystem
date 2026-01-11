@@ -28,6 +28,16 @@
                 <span class="stat-label">积分</span>
                 <span class="stat-value">{{ points }}</span>
               </div>
+              <div class="stat-item">
+                <span class="stat-label">今日签到</span>
+                <span class="stat-value" :class="isSignedInToday ? 'signed-in' : 'not-signed-in'">
+                  {{ isSignedInToday ? '已签到' : '未签到' }}
+                </span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">本月签到</span>
+                <span class="stat-value">{{ getCurrentMonthSignInDays() }}天</span>
+              </div>
             </div>
             
             <div class="member-actions">
@@ -187,30 +197,32 @@
 
 <script>
 import { 
-  ElIconCalendar, 
-  ElIconReading, 
-  ElIconUser, 
-  ElIconTimer, 
-  ElIconMoney,
-  ElIconStar,
-  ElIconCirclePlus,
-  ElIconCheck,
-  ElIconDocument
+  Calendar, 
+  Reading, 
+  User, 
+  Timer, 
+  Money,
+  Star,
+  CirclePlus,
+  Check,
+  Document
 } from '@element-plus/icons-vue'
 import * as echarts from 'echarts'
+// eslint-disable-next-line no-unused-vars
+import { pointApi } from '../../api/point'
 
 export default {
   name: 'MemberHome',
   components: {
-    ElIconCalendar,
-    ElIconReading,
-    ElIconUser,
-    ElIconTimer,
-    ElIconMoney,
-    ElIconStar,
-    ElIconCirclePlus,
-    ElIconCheck,
-    ElIconDocument
+    Calendar,
+    Reading,
+    User,
+    Timer,
+    Money,
+    Star,
+    CirclePlus,
+    Check,
+    Document
   },
   data() {
     return {
@@ -219,6 +231,9 @@ export default {
       remainingCourses: 12,
       fitnessCount: 45,
       points: 1280,
+      isSignedInToday: false, // 今日是否已签到
+      signedDates: [], // 已签到日期列表
+      currentDate: new Date(), // 当前日期
       upcomingCourses: [
         {
           id: 1,
@@ -273,11 +288,11 @@ export default {
       averageDuration: '60',
       completionRate: '85',
       recentActivities: [
-        { time: '2026-01-05 14:30', content: '您的健身次数已累计45次', icon: ElIconCheck },
-        { time: '2026-01-05 11:20', content: '成功预约了动感单车课程', icon: ElIconCalendar },
-        { time: '2026-01-05 09:15', content: '获得了50积分奖励', icon: ElIconStar },
-        { time: '2026-01-04 16:45', content: '完成了瑜伽课程', icon: ElIconDocument },
-        { time: '2026-01-04 14:20', content: '购买了10节课程', icon: ElIconMoney }
+        { time: '2026-01-05 14:30', content: '您的健身次数已累计45次', icon: Check },
+        { time: '2026-01-05 11:20', content: '成功预约了动感单车课程', icon: Calendar },
+        { time: '2026-01-05 09:15', content: '获得了50积分奖励', icon: Star },
+        { time: '2026-01-04 16:45', content: '完成了瑜伽课程', icon: Document },
+        { time: '2026-01-04 14:20', content: '购买了10节课程', icon: Money }
       ]
     }
   },
@@ -286,6 +301,8 @@ export default {
     this.userInfo = JSON.parse(localStorage.getItem('userInfo'))
     // 初始化健身进度图表
     this.initProgressChart()
+    // 加载签到记录
+    this.loadSignInRecords()
     // 监听窗口大小变化
     window.addEventListener('resize', this.resizeChart)
   },
@@ -298,6 +315,53 @@ export default {
     }
   },
   methods: {
+    // 获取当前日期的字符串格式 (YYYY-MM-DD)
+    getCurrentDateString() {
+      const date = new Date()
+      const year = date.getFullYear()
+      const month = String(date.getMonth() + 1).padStart(2, '0')
+      const day = String(date.getDate()).padStart(2, '0')
+      return `${year}-${month}-${day}`
+    },
+    
+    // 检查日期是否已签到
+    isSignedInDate(date) {
+      return this.signedDates.includes(date)
+    },
+    
+    // 计算本月签到天数
+    getCurrentMonthSignInDays() {
+      const currentMonth = this.getCurrentDateString().substring(0, 7) // YYYY-MM
+      return this.signedDates.filter(date => date.startsWith(currentMonth)).length
+    },
+    
+    // 加载签到记录
+    loadSignInRecords() {
+      try {
+        // 使用模拟数据
+        const todayString = this.getCurrentDateString()
+        this.signedDates = [
+          todayString,
+          `${todayString.substring(0, 8)}${String(parseInt(todayString.substring(8)) - 1).padStart(2, '0')}`,
+          `${todayString.substring(0, 8)}${String(parseInt(todayString.substring(8)) - 3).padStart(2, '0')}`,
+          `${todayString.substring(0, 8)}${String(parseInt(todayString.substring(8)) - 5).padStart(2, '0')}`,
+          `${todayString.substring(0, 8)}15`,
+          `${todayString.substring(0, 8)}10`
+        ]
+        this.isSignedInToday = this.signedDates.includes(todayString)
+      } catch (error) {
+        console.error('获取签到记录失败', error)
+        // 使用模拟数据
+        const todayString = this.getCurrentDateString()
+        this.signedDates = [
+          todayString,
+          `${todayString.substring(0, 8)}${String(parseInt(todayString.substring(8)) - 1).padStart(2, '0')}`,
+          `${todayString.substring(0, 8)}${String(parseInt(todayString.substring(8)) - 3).padStart(2, '0')}`
+        ]
+        this.isSignedInToday = this.signedDates.includes(todayString)
+      }
+    },
+    
     goToProfile() {
       this.$router.push('/member/profile')
     },
@@ -463,6 +527,14 @@ export default {
   font-size: 20px;
   font-weight: bold;
   color: #303133;
+}
+
+.stat-value.signed-in {
+  color: #67c23a;
+}
+
+.stat-value.not-signed-in {
+  color: #f56c6c;
 }
 
 .member-actions {

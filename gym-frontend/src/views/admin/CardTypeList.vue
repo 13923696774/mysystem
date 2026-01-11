@@ -63,7 +63,7 @@
           </template>
         </el-table-column>
         
-        <el-table-column label="描述" min-width="200" />
+        <el-table-column prop="description" label="描述" min-width="200" />
         
         <el-table-column label="创建时间" width="180" align="center">
           <template #default="scope">
@@ -71,7 +71,7 @@
           </template>
         </el-table-column>
         
-        <el-table-column label="操作" width="150" align="center" fixed="right">
+        <el-table-column label="操作" width="200" align="center" fixed="right">
           <template #default="scope">
             <el-button
               type="primary"

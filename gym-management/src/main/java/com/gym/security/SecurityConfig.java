@@ -17,7 +17,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity
+@EnableMethodSecurity(prePostEnabled = true)
 public class SecurityConfig {
     
     @Autowired
@@ -44,11 +44,15 @@ public class SecurityConfig {
             .authorizeHttpRequests(authorize -> authorize
                 // 白名单
                 .requestMatchers("/api/auth/login", "/api/auth/register", "/doc.html", "/webjars/**", "/v3/api-docs/**").permitAll()
-                // 角色权限
-                .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                .requestMatchers("/api/staff/**").hasAnyRole("STAFF", "ADMIN")
-                .requestMatchers("/api/member/**").hasAnyRole("MEMBER", "STAFF", "ADMIN")
-                .requestMatchers("/api/stats/**").hasAnyRole("ADMIN", "STAFF")
+                // 角色权限 - 先配置更具体的路径
+                .requestMatchers("/api/admin/courses/**").hasAnyAuthority("ROLE_ADMIN", "ROLE_STAFF")
+                .requestMatchers("/api/admin/coaches/**").hasAnyAuthority("ROLE_ADMIN", "ROLE_STAFF")
+                .requestMatchers("/api/admin/card-types/**").hasAnyAuthority("ROLE_ADMIN", "ROLE_STAFF")
+                // 然后配置通用路径
+                .requestMatchers("/api/admin/**").hasAuthority("ROLE_ADMIN")
+                .requestMatchers("/api/staff/**").hasAnyAuthority("ROLE_STAFF", "ROLE_ADMIN")
+                .requestMatchers("/api/member/**").hasAnyAuthority("ROLE_MEMBER", "ROLE_STAFF", "ROLE_ADMIN")
+                .requestMatchers("/api/stats/**").hasAnyAuthority("ROLE_ADMIN", "ROLE_STAFF")
                 // 其他请求需要认证
                 .anyRequest().authenticated()
             )

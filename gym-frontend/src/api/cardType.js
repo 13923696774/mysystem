@@ -4,21 +4,21 @@ import request from '../utils/request'
 export const cardTypeApi = {
   // 获取所有卡类型
   listAll() {
-    return request.get('/api/card-types')
+    return request.get('/admin/card-types')
   },
   
   // 添加卡类型
   add(cardType) {
-    return request.post('/api/card-types', cardType)
+    return request.post('/admin/card-types', cardType)
   },
   
   // 更新卡类型
   update(id, cardType) {
-    return request.put(`/api/card-types/${id}`, cardType)
+    return request.put(`/admin/card-types/${id}`, cardType)
   },
   
   // 删除卡类型
   delete(id) {
-    return request.delete(`/api/card-types/${id}`)
+    return request.delete(`/admin/card-types/${id}`)
   }
 }

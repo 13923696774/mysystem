@@ -1,6 +1,5 @@
 package com.gym.config;
 
-import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
@@ -9,7 +8,6 @@ import java.time.Duration;
 /**
  * JWT配置类
  */
-@Data
 @Component
 @ConfigurationProperties(prefix = "jwt")
 public class JwtConfig {
@@ -46,4 +44,44 @@ public class JwtConfig {
         return tokenPrefix;
     }
 
+    public String getSecretKey() {
+        return secretKey;
+    }
+
+    public long getExpireDays() {
+        return expireDays;
+    }
+
+    public Duration getExpireTime() {
+        return expireTime;
+    }
+
+    public String getTokenPrefix() {
+        return tokenPrefix;
+    }
+
+    public String getHeader() {
+        return header;
+    }
+
+    public void setSecretKey(String secretKey) {
+        this.secretKey = secretKey;
+    }
+
+    public void setExpireDays(long expireDays) {
+        this.expireDays = expireDays;
+        this.expireTime = Duration.ofDays(expireDays);
+    }
+
+    public void setExpireTime(Duration expireTime) {
+        this.expireTime = expireTime;
+    }
+
+    public void setTokenPrefix(String tokenPrefix) {
+        this.tokenPrefix = tokenPrefix;
+    }
+
+    public void setHeader(String header) {
+        this.header = header;
+    }
 }

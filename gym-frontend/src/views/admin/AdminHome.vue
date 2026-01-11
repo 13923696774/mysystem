@@ -133,7 +133,7 @@ const totalBookings = ref(0)
 // 从后端获取统计数据
 const fetchStats = async () => {
   try {
-    const response = await request.get('/api/stats/homepage')
+    const response = await request.get('/stats/homepage')
     if (response.code === 200) {
       const stats = response.data
       totalMembers.value = stats.totalMembers

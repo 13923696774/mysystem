@@ -94,8 +94,8 @@ const handleLogin = async () => {
     await loginFormRef.value.validate()
     loading.value = true
     
-    // 模拟登录请求
-    const response = await request.post('/api/auth/login', loginForm)
+    // 登录请求
+    const response = await request.post('/auth/login', loginForm)
     
     if (response.code === 200) {
       // 将角色转换为大写，确保与前端路由配置一致

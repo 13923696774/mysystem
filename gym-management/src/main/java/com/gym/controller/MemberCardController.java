@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -54,7 +54,7 @@ public class MemberCardController {
      */
     @PostMapping("/api/member/cards/buy")
     @Operation(summary = "购买卡")
-    @PreAuthorize("hasRole('MEMBER')")
+    @PreAuthorize("hasAuthority('ROLE_MEMBER')")
     public Result<MemberCard> buyCard(@Validated @RequestBody BuyCardDTO buyCardDTO) {
         Long memberId = getCurrentUserId();
         MemberCard memberCard = memberCardService.buyCard(memberId, buyCardDTO.getCardTypeId());
@@ -66,7 +66,7 @@ public class MemberCardController {
      */
     @GetMapping("/api/member/cards")
     @Operation(summary = "查看我的卡")
-    @PreAuthorize("hasRole('MEMBER')")
+    @PreAuthorize("hasAuthority('ROLE_MEMBER')")
     public Result<List<MemberCard>> getMyCards() {
         Long memberId = getCurrentUserId();
         List<MemberCard> memberCards = memberCardService.getMemberCards(memberId);
@@ -78,7 +78,7 @@ public class MemberCardController {
      */
     @GetMapping("/api/staff/member-cards")
     @Operation(summary = "查看所有会员卡")
-    @PreAuthorize("hasRole('STAFF')")
+    @PreAuthorize("hasAuthority('ROLE_STAFF')")
     public Result<Page<MemberCard>> getAllMemberCards(
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size) {

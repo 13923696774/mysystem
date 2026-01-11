@@ -11,8 +11,8 @@ CREATE TABLE users (
     balance DECIMAL(10, 2) DEFAULT 0.00 COMMENT '余额',
     points INT DEFAULT 0 COMMENT '积分',
     avatar VARCHAR(255) COMMENT '头像地址',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     is_deleted TINYINT DEFAULT 0 COMMENT '软删除标记(0:未删除,1:已删除)'
 ) COMMENT='用户表';
 
@@ -26,8 +26,8 @@ CREATE TABLE courses (
     price DECIMAL(10, 2) NOT NULL COMMENT '课程价格',
     room VARCHAR(50) COMMENT '教室',
     status VARCHAR(20) DEFAULT 'active' COMMENT '状态(active:正常,disabled:禁用)',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) COMMENT='课程表';
 
 -- 创建预约表
@@ -84,8 +84,19 @@ CREATE TABLE transactions (
     payment_method VARCHAR(20) COMMENT '支付方式(balance:余额,alipay:支付宝,wechat:微信)',
     description TEXT COMMENT '交易描述',
     status VARCHAR(20) DEFAULT 'SUCCESS' COMMENT '交易状态(SUCCESS:成功,FAILED:失败,PENDING:处理中)',
+    order_no VARCHAR(50) COMMENT '订单号',
     create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     FOREIGN KEY (member_id) REFERENCES users(id)
 ) COMMENT='交易记录表';
+
+-- 创建操作日志表
+CREATE TABLE operation_logs (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '日志ID',
+    operator_id BIGINT NOT NULL COMMENT '操作人ID',
+    operation_type VARCHAR(50) NOT NULL COMMENT '操作类型',
+    description TEXT COMMENT '操作描述',
+    operation_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '操作时间',
+    FOREIGN KEY (operator_id) REFERENCES users(id)
+) COMMENT='操作日志表';
 
 -- 会员卡类型表结构定义完成

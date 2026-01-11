@@ -1,5 +1,6 @@
 package com.gym.config;
 
+import org.springframework.lang.NonNull;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -14,7 +15,7 @@ public class WebConfig implements WebMvcConfigurer {
      * 配置跨域
      */
     @Override
-    public void addCorsMappings(CorsRegistry registry) {
+    public void addCorsMappings(@NonNull CorsRegistry registry) {
         registry.addMapping("/**")
                 .allowedOrigins("http://localhost:9090", "http://localhost:9091", "http://localhost:8080", "http://localhost:8081", "http://localhost:9094")
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")

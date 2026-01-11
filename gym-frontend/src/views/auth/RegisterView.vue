@@ -154,7 +154,7 @@ const handleRegister = async () => {
     }
     
     // 调用注册接口
-    const response = await request.post('/api/auth/register', registerData)
+    const response = await request.post('/auth/register', registerData)
     
     if (response.code === 200) {
       $message.success('注册成功')

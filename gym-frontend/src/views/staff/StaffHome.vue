@@ -9,7 +9,7 @@
       <el-card shadow="hover" class="stat-card">
         <div class="stat-content">
           <div class="stat-icon today-bookings">
-            <el-icon><component :is="ElIconCalendar"></component></el-icon>
+            <el-icon><component :is="Calendar"></component></el-icon>
           </div>
           <div class="stat-info">
             <h3 class="stat-value">24</h3>
@@ -21,7 +21,7 @@
       <el-card shadow="hover" class="stat-card">
         <div class="stat-content">
           <div class="stat-icon ongoing-courses">
-            <el-icon><component :is="ElIconReading"></component></el-icon>
+            <el-icon><component :is="Reading"></component></el-icon>
           </div>
           <div class="stat-info">
             <h3 class="stat-value">8</h3>
@@ -33,7 +33,7 @@
       <el-card shadow="hover" class="stat-card">
         <div class="stat-content">
           <div class="stat-icon pending-members">
-            <el-icon><component :is="ElIconUserFilled"></component></el-icon>
+            <el-icon><component :is="UserFilled"></component></el-icon>
           </div>
           <div class="stat-info">
             <h3 class="stat-value">12</h3>
@@ -45,7 +45,7 @@
       <el-card shadow="hover" class="stat-card">
         <div class="stat-content">
           <div class="stat-icon today-revenue">
-            <el-icon><component :is="ElIconMoney"></component></el-icon>
+            <el-icon><component :is="Money"></component></el-icon>
           </div>
           <div class="stat-info">
             <h3 class="stat-value">¥5,678</h3>
@@ -92,7 +92,7 @@
                 class="attendance-btn"
                 @click="takeAttendance()"
               >
-                <el-icon><component :is="ElIconList"></component></el-icon>
+                <el-icon><component :is="List"></component></el-icon>
                 签到
               </el-button>
             </div>
@@ -156,23 +156,23 @@
 
 <script>
 import { 
-  ElIconCalendar, 
-  ElIconReading, 
-  ElIconUserFilled, 
-  ElIconMoney, 
-  ElIconList,
-  ElIconArrowRight
+  Calendar, 
+  Reading, 
+  UserFilled, 
+  Money, 
+  List,
+  ArrowRight
 } from '@element-plus/icons-vue'
 
 export default {
   name: 'StaffHome',
   components: {
-    ElIconCalendar,
-    ElIconReading,
-    ElIconUserFilled,
-    ElIconMoney,
-    ElIconList,
-    ElIconArrowRight
+    Calendar,
+    Reading,
+    UserFilled,
+    Money,
+    List,
+    ArrowRight
   },
   data() {
     return {

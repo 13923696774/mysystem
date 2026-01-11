@@ -4,53 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="261d79c7-d348-4d39-a10a-1333a015ca73" name="更改" comment="">
-      <change afterPath="$PROJECT_DIR$/gym-frontend/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-frontend/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-frontend/babel.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-frontend/jsconfig.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-frontend/package-lock.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-frontend/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-frontend/public/favicon.ico" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-frontend/public/index.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-frontend/src/App.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-frontend/src/assets/logo.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-frontend/src/components/HelloWorld.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-frontend/src/main.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-frontend/vue.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/.gitattributes" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/mvnw" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/mvnw.cmd" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/GymApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/common/GlobalExceptionHandler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/common/Result.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/config/JwtConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/config/WebConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/controller/AuthController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/dto/LoginDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/dto/RegisterDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/dto/UserInfoDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/entity/User.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/mapper/UserMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/security/JwtAuthenticationFilter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/security/JwtUtil.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/security/SecurityConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/service/AuthService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/service/UserDetailsServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/java/com/gym/service/impl/AuthServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/main/resources/application.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gym-management/src/test/java/com/gym/gymmanagement/GymManagementApplicationTests.java" afterDir="false" />
-    </list>
+    <list default="true" id="261d79c7-d348-4d39-a10a-1333a015ca73" name="更改" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/gym-management" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
@@ -108,6 +69,7 @@
       <workItem from="1767589847920" duration="852000" />
       <workItem from="1767591271365" duration="10838000" />
       <workItem from="1767615288750" duration="1196000" />
+      <workItem from="1767762043987" duration="1001000" />
     </task>
     <servers />
   </component>

@@ -1,6 +1,6 @@
 package com.gym.service;
 
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+
 import com.gym.entity.User;
 import com.gym.mapper.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;

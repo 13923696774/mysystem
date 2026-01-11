@@ -4,7 +4,7 @@ import router from '../router'
 import { ElMessage } from 'element-plus'
 
 const request = axios.create({
-  baseURL: 'http://localhost:8081',
+  baseURL: '/api',
   timeout: 10000
 })
 
@@ -27,24 +27,32 @@ request.interceptors.response.use(
   },
   (error) => {
     if (error.response) {
-      switch (error.response.status) {
-        case 401: {
-          const userStore = useUserStore()
-          userStore.logout()
-          router.push('/login')
-          break
+      const data = error.response.data
+      
+      // 优先使用后端返回的错误消息
+      if (data && data.msg) {
+        ElMessage.error(data.msg)
+      } else {
+        // 根据状态码处理
+        switch (error.response.status) {
+          case 401: {
+            const userStore = useUserStore()
+            userStore.logout()
+            router.push('/login')
+            break
+          }
+          case 403:
+            ElMessage.error('您没有权限访问该资源')
+            break
+          case 404:
+            ElMessage.error('请求的资源不存在')
+            break
+          case 500:
+            ElMessage.error('服务器内部错误')
+            break
+          default:
+            ElMessage.error(`请求错误: ${error.response.status}`)
         }
-        case 403:
-          ElMessage.error('您没有权限访问该资源')
-          break
-        case 404:
-          ElMessage.error('请求的资源不存在')
-          break
-        case 500:
-          ElMessage.error('服务器内部错误')
-          break
-        default:
-          ElMessage.error(`请求错误: ${error.response.status}`)
       }
     } else if (error.request) {
       ElMessage.error('网络错误，请检查您的网络连接')

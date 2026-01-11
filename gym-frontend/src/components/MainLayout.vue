@@ -2,7 +2,7 @@
   <el-container class="layout-container">
     <!-- 侧边栏 -->
     <el-aside
-      :width="isCollapse ? '64px' : '220px'"
+      :width="isCollapse ? '80px' : '280px'"
       class="layout-aside"
       :class="{ 'is-collapsed': isCollapse }"
     >
@@ -19,6 +19,11 @@
       >
         <!-- 管理员菜单 -->
         <template v-if="userStore.role === 'ADMIN'">
+          <el-menu-item index="/admin/dashboard">
+            <el-icon><Histogram /></el-icon>
+            <template #title>数据统计</template>
+          </el-menu-item>
+          
           <el-menu-item index="/admin/home">
             <el-icon><House /></el-icon>
             <template #title>首页</template>
@@ -34,15 +39,55 @@
             <template #title>员工管理</template>
           </el-menu-item>
           
+          <el-menu-item index="/admin/courses">
+            <el-icon><Document /></el-icon>
+            <template #title>课程管理</template>
+          </el-menu-item>
+          
           <el-menu-item index="/admin/card-types">
             <el-icon><CreditCard /></el-icon>
             <template #title>卡类型管理</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/admin/coaches">
+            <el-icon><Avatar /></el-icon>
+            <template #title>教练管理</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/admin/schedules">
+            <el-icon><Calendar /></el-icon>
+            <template #title>排班管理</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/admin/finance/stats">
+            <el-icon><Money /></el-icon>
+            <template #title>财务统计</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/admin/health">
+            <el-icon><Histogram /></el-icon>
+            <template #title>健康数据录入</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/admin/gifts">
+            <el-icon><ShoppingCart /></el-icon>
+            <template #title>礼品管理</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/admin/logs/operation">
+            <el-icon><Document /></el-icon>
+            <template #title>操作日志</template>
           </el-menu-item>
 
         </template>
         
         <!-- 员工菜单 -->
         <template v-else-if="userStore.role === 'STAFF'">
+          <el-menu-item index="/staff/dashboard">
+            <el-icon><Histogram /></el-icon>
+            <template #title>数据统计</template>
+          </el-menu-item>
+          
           <el-menu-item index="/staff/home">
             <el-icon><House /></el-icon>
             <template #title>首页</template>
@@ -53,16 +98,45 @@
             <template #title>会员管理</template>
           </el-menu-item>
           
-          <el-menu-item index="/staff/bookings">
+          <el-menu-item index="/staff/courses">
+            <el-icon><Document /></el-icon>
+            <template #title>课程管理</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/staff/coaches">
+            <el-icon><Avatar /></el-icon>
+            <template #title>教练管理</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/staff/card-types">
+            <el-icon><CreditCard /></el-icon>
+            <template #title>卡类型管理</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/staff/schedules">
+            <el-icon><Calendar /></el-icon>
+            <template #title>排班管理</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/staff/booking-management">
             <el-icon><Ticket /></el-icon>
             <template #title>预约管理</template>
           </el-menu-item>
           
-
           
           <el-menu-item index="/staff/attendance">
             <el-icon><Checked /></el-icon>
             <template #title>签到管理</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/staff/finance/stats">
+            <el-icon><Money /></el-icon>
+            <template #title>财务统计</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/staff/health">
+            <el-icon><Histogram /></el-icon>
+            <template #title>健康数据录入</template>
           </el-menu-item>
         </template>
         
@@ -73,9 +147,14 @@
             <template #title>首页</template>
           </el-menu-item>
           
-          <el-menu-item index="/member/courses">
+          <el-menu-item index="/member/booking">
             <el-icon><Calendar /></el-icon>
             <template #title>课程预约</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/member/bookings">
+            <el-icon><Ticket /></el-icon>
+            <template #title>我的预约</template>
           </el-menu-item>
           
           <el-menu-item index="/member/profile">
@@ -84,13 +163,43 @@
           </el-menu-item>
           
           <el-menu-item index="/member/history">
-            <el-icon><History /></el-icon>
+            <el-icon><Histogram /></el-icon>
             <template #title>运动记录</template>
           </el-menu-item>
           
           <el-menu-item index="/member/billing">
             <el-icon><Money /></el-icon>
             <template #title>账单管理</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/member/recharge">
+            <el-icon><Money /></el-icon>
+            <template #title>账户充值</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/member/transactions">
+            <el-icon><Document /></el-icon>
+            <template #title>交易记录</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/member/health">
+            <el-icon><Histogram /></el-icon>
+            <template #title>我的健康</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/member/signin">
+            <el-icon><Calendar /></el-icon>
+            <template #title>每日签到</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/member/points">
+            <el-icon><StarFilled /></el-icon>
+            <template #title>我的积分</template>
+          </el-menu-item>
+          
+          <el-menu-item index="/member/gifts">
+            <el-icon><ShoppingCart /></el-icon>
+            <template #title>积分商城</template>
           </el-menu-item>
         </template>
       </el-menu>
@@ -106,7 +215,7 @@
             @click="toggleSidebar"
             class="hamburger-btn"
           >
-            <el-icon v-if="isCollapse"><Unfold /></el-icon>
+            <el-icon v-if="isCollapse"><Expand /></el-icon>
             <el-icon v-else><Fold /></el-icon>
           </el-button>
         </div>
@@ -154,19 +263,22 @@ import { useUserStore } from '../stores/user'
 import { ElMessage } from 'element-plus'
 import {
   Fold,
-  Unfold,
+  Expand,
   House,
   User,
   Avatar,
   Calendar,
   Ticket,
   Checked,
-  History,
+  Histogram,
   Money,
   ArrowDown,
   Setting,
   SwitchButton,
-  CreditCard
+  CreditCard,
+  Document,
+  StarFilled,
+  ShoppingCart
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
@@ -242,15 +354,15 @@ watch(() => window.innerWidth, (newWidth) => {
 }
 
 .layout-aside.is-collapsed {
-  width: 64px !important;
+  width: 80px !important;
 }
 
 .logo {
-  height: 60px;
+  height: 80px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: 22px;
   font-weight: bold;
   border-bottom: 1px solid #1f2d3d;
 }
@@ -258,13 +370,17 @@ watch(() => window.innerWidth, (newWidth) => {
 .aside-menu {
   border-right: none;
   background-color: #001529;
-  height: calc(100vh - 60px);
+  height: calc(100vh - 80px);
 }
 
 .aside-menu :deep(.el-menu-item),
 .aside-menu :deep(.el-sub-menu__title) {
   color: #fff;
   border-bottom: 1px solid #1f2d3d;
+  height: 60px;
+  line-height: 60px;
+  font-size: 16px;
+  padding-left: 30px !important;
 }
 
 .aside-menu :deep(.el-menu-item:hover),
@@ -297,8 +413,17 @@ watch(() => window.innerWidth, (newWidth) => {
 /* 确保图标显示 */
 .aside-menu :deep(.el-menu-item .el-icon) {
   display: inline-block !important;
-  margin-right: 8px;
-  font-size: 18px;
+  margin-right: 12px;
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.aside-menu :deep(.el-sub-menu__title .el-icon) {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
 }
 
 .layout-header {

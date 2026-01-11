@@ -32,5 +32,18 @@ public class DataInitializer implements CommandLineRunner {
         int insertCount = jdbcTemplate.update(sql, "admin", encryptedPassword, "系统管理员", "13800138000", "ADMIN");
         System.out.println("默认管理员用户已创建，影响行数: " + insertCount);
         System.out.println("默认管理员用户已创建，用户名: admin，密码: 123456");
+        
+        // 更新员工用户密码
+        String staffEncryptedPassword = passwordEncoder.encode("staff123");
+        int staffUpdateCount = jdbcTemplate.update("UPDATE users SET password = ? WHERE username = ?", staffEncryptedPassword, "staff1");
+        if (staffUpdateCount > 0) {
+            System.out.println("员工用户staff1密码已更新，影响行数: " + staffUpdateCount);
+            System.out.println("员工用户staff1密码已更新为: staff123");
+        } else {
+            System.out.println("未找到员工用户staff1，尝试创建");
+            int staffInsertCount = jdbcTemplate.update(sql, "staff1", staffEncryptedPassword, "员工张三", "13800138001", "STAFF");
+            System.out.println("员工用户staff1已创建，影响行数: " + staffInsertCount);
+            System.out.println("员工用户staff1密码: staff123");
+        }
     }
 }

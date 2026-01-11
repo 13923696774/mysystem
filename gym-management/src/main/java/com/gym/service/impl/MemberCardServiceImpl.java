@@ -5,7 +5,6 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.gym.entity.CardType;
 import com.gym.entity.MemberCard;
-import com.gym.entity.Transactions;
 import com.gym.entity.User;
 import com.gym.mapper.CardTypeMapper;
 import com.gym.mapper.MemberCardMapper;
@@ -19,7 +18,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -80,21 +78,9 @@ public class MemberCardServiceImpl implements MemberCardService {
         
         memberCardMapper.insert(memberCard);
         
-        // 5. 扣除会员余额
-        BigDecimal newBalance = user.getBalance().subtract(cardType.getPrice());
-        user.setBalance(newBalance);
-        userMapper.updateById(user);
-        
-        // 6. 记录交易流水
-        Transactions transaction = new Transactions();
-        transaction.setMemberId(memberId);
-        transaction.setType("CONSUME");
-        transaction.setAmount(cardType.getPrice());
-        transaction.setPaymentMethod("balance");
-        transaction.setDescription("购买[" + cardType.getName() + "]");
-        transaction.setStatus("SUCCESS");
-        
-        transactionService.createTransaction(transaction);
+        // 5. 记录消费（自动扣除余额并创建交易记录）
+        String description = "购买[" + cardType.getName() + "]，卡ID: " + memberCard.getId();
+        transactionService.recordConsume(memberId, cardType.getPrice(), description);
         
         logger.info("会员购买卡成功，会员ID: {}, 卡ID: {}", memberId, memberCard.getId());
         return memberCard;

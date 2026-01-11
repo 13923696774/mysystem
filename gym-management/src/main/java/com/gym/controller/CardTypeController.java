@@ -16,7 +16,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/admin/card-types")
 @Tag(name = "卡类型管理接口")
-@PreAuthorize("hasRole('ADMIN')")
+@PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_STAFF')")
 public class CardTypeController {
     
     @Autowired
